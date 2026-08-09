@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sentry-release": "sentry-cli releases new $SENTRY_RELEASE && sentry-cli releases files $SENTRY_RELEASE upload-sourcemaps ./dist --rewrite && sentry-cli releases finalize $SENTRY_RELEASE"
   },
   "dependencies": {
     "@sentry/react": "^8.26.0",
