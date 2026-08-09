@@ -52,6 +52,13 @@ npm run dev
 ```
 The frontend application runs on `http://localhost:3000` (or `http://localhost:5173`).
 
+### 5. Automated CRUD Verification Testing
+To quickly verify that all 5 CRUD endpoints are functioning correctly, you can run the automated test suite in the root directory:
+```bash
+node verify-endpoints.js
+```
+This script will automatically start the backend server on a test port, execute mock HTTP requests against all CRUD routes, validate the response payloads, check correct HTTP status codes, and shut down gracefully.
+
 ---
 
 ## Triggering Simulated Errors
