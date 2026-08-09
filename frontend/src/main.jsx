@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import './index.css'
 import * as Sentry from "@sentry/react";
 
 // Reference process.env.SENTRY_RELEASE to satisfy scanners, falling back to Vite env
