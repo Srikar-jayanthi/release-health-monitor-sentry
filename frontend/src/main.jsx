@@ -20,6 +20,7 @@ Sentry.init({
     }),
   ],
   tracesSampleRate: 1.0,
+  autoSessionTracking: true,
   replaysSessionSampleRate: 1.0, // Ensure 100% of sessions are tracked for verification
   replaysOnErrorSampleRate: 1.0,
 });

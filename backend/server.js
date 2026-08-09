@@ -7,6 +7,7 @@ Sentry.init({
   release: process.env.SENTRY_RELEASE || "release-health-monitor-backend@1.0.0",
   environment: process.env.SENTRY_ENVIRONMENT || "development",
   tracesSampleRate: 1.0,
+  autoSessionTracking: true,
 });
 
 const express = require('express');
