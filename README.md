@@ -107,3 +107,24 @@ Vite compiles JavaScript into minified bundles. To make stack traces readable:
    sentry-cli releases files "$SENTRY_RELEASE" upload-sourcemaps ./dist --rewrite
    sentry-cli releases finalize "$SENTRY_RELEASE"
    ```
+
+---
+
+## Release Health & Alerts Setup
+
+### 1. Release Health Session Tracking
+Session tracking is enabled by default in the initialization using `autoSessionTracking: true`. As users interact with the app, session statistics (such as crash-free session and user rates) are logged on the **Releases** tab in Sentry. Compare version `v1.1.0` and `v1.1.1` to see the improvements in the crash-free rate after resolving the unhandled error.
+
+### 2. Configure an Alert Rule
+1. Navigate to the **Alerts** page in Sentry.
+2. Click **Create Alert**.
+3. Select **Issues** or **Errors** category.
+4. Set the condition: **"The number of errors is more than 5 in 1 hour"**.
+5. Set actions to send notifications to your preferred destination (e.g., email or Slack integration).
+6. Save the alert rule.
+
+### 3. Firing the Alert
+1. Run the application locally.
+2. Click the **"Trigger Handled Exception (v1.1.0+)"** button more than 5 times within a minute.
+3. This fires a spike of errors, triggering the active Sentry alert and dispatching the notification.
+
